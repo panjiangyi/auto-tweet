@@ -1,6 +1,27 @@
-# 自动发推特工具
+# Auto Tweet
 
-通过 `dev-browser` 连接已登录的 Chrome 浏览器，自动在 X (Twitter) 上发布推文。
+用脚本自动发推特。不需要 API Key，不用申请开发者账号，直接操控你自己的浏览器发推。
+
+**原理：** 通过 [dev-browser](https://github.com/SawyerHood/dev-browser) 连接你已登录的 Chrome，模拟真人输入和点击来发布推文。
+
+**特点：**
+- 零配置 — 不需要 Twitter API Key，不用申请开发者账号
+- 模拟真人 — 逐字输入，随机间隔，不是机器行为
+- 断点续传 — 发完一条删一条，中断后接着上次的进度继续
+- 两种模式 — 立即发送 or 定时发送（每半小时左右一条）
+
+**快速开始：**
+```bash
+# 1. 准备推文（每行一条）
+echo "Hello World!" > ~/Desktop/tweets.txt
+echo "这是第二条推文" >> ~/Desktop/tweets.txt
+
+# 2. 立即发送
+bash post-tweets.sh
+
+# 或者定时发送（每 25~35 分钟一条）
+bash schedule-tweets.sh
+```
 
 ## 前置条件
 
